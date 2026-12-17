@@ -7,7 +7,7 @@ export class CI extends WorkflowEntrypoint {
 
 		const installStart = Date.now();
 		const install = await step.runner("install", {"retries":{"limit":0,"delay":"1 second"}}, {
-			command: "cd repo && npm ci --no-audit --no-fund",
+			command: "cd repo && npm ci --no-audit --no-fund --ignore-scripts",
 			inputs: [checkout],
 			outputs: { modules: "repo/node_modules" },
 			instanceSize: "standard-2",
